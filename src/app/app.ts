@@ -1,4 +1,6 @@
 import { Component, signal } from '@angular/core';
+import { MOCK_RECIPES } from './../app/mock-recipes';
+import { RecipeModel } from './models';
 
 @Component({
   selector: 'app-root',
@@ -8,16 +10,14 @@ import { Component, signal } from '@angular/core';
 })
 export class App {
   protected readonly pageTitle = signal('Smart Recipe Box');
-}
+  
+  protected readonly recipe = signal<RecipeModel>(MOCK_RECIPES[0]);
 
-@Component({
-  selector: 'app-my-button',
-  standalone: true,
-  template: `<button (click)="LogMessage()">Click me</button>`,
-  styleUrls: ['./app.scss']
-})
-export class MyButton {
-  LogMessage(): void {
-    console.log('Button clicked!');
+  protected firstButtonClick() : void {
+    this.recipe.set(MOCK_RECIPES[0]);
+  }
+
+  protected secondButtonClick() : void {
+    this.recipe.set(MOCK_RECIPES[1]);
   }
 }
