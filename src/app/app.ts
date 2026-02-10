@@ -1,12 +1,23 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  standalone: true,
   templateUrl: './app.html',
-  styleUrl: './app.scss'
+  styleUrls: ['./app.scss']
 })
 export class App {
-  protected readonly title = signal('oefenen_ts');
+  protected readonly pageTitle = signal('Smart Recipe Box');
+}
+
+@Component({
+  selector: 'app-my-button',
+  standalone: true,
+  template: `<button (click)="LogMessage()">Click me</button>`,
+  styleUrls: ['./app.scss']
+})
+export class MyButton {
+  LogMessage(): void {
+    console.log('Button clicked!');
+  }
 }
