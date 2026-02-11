@@ -1,0 +1,12 @@
+<p>{{ recipe().name }}</p>
+<p>{{ recipe().description }}</p>
+
+<img [src]="recipe().imgUrl" [alt]="recipe().name" /> <br>
+
+<p>Servings: {{ serving() }}</p>
+
+<p>Adjusted Ingredients:</p>
+<pre>{{ adjustedIngredients() | json }}</pre>
+
+<button (click)="decrement()">-</button>
+<button (click)="increment()">+</button>
