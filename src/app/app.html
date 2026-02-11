@@ -3,5 +3,17 @@
 <p>{{ recipe().name }}</p>
 <p>{{ recipe().description }}</p>
 
-<button (click)="firstButtonClick()">Click me</button>
-<button (click)="secondButtonClick()">Click me</button>
+<img [src]="recipe().imgUrl" [alt]="recipe().name" /> <br>
+
+<p>Servings: {{ serving() }}</p>
+
+<p>Adjusted Ingredients:</p>
+<pre>{{ adjustedIngredients() | json }}</pre>
+
+<button (click)="firstButtonClick()">Click me for spagetti carbonara</button>
+<br>
+<button (click)="secondButtonClick()">Click me for  chiken curry</button>
+<br>
+<br>
+<button (click)="decrement()">-</button>
+<button (click)="increment()">+</button>
