@@ -41,4 +41,4 @@ export const MOCK_RECIPES: RecipeModel[] = [
             { name: 'Soy Sauce', quantity: 2, unit: 'tablespoons' }
         ]
     }
-];
+]; 

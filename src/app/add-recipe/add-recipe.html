@@ -1,0 +1,42 @@
+<form [formGroup]="addRecipeForm" (ngSubmit)="onSubmit()">
+  <label for="name">Name:</label>
+  <input id="name" formControlName="name" />
+  @if (addRecipeForm.get('name')?.invalid && addRecipeForm.get('name')?.touched) { 
+    <p class="error">Name is required.</p> 
+  }
+
+  <label for="description">Description:</label>
+  <textarea id="description" formControlName="description"></textarea>
+  @if (addRecipeForm.get('description')?.invalid && addRecipeForm.get('description')?.touched) { 
+    <p class="error">Description is required.</p> 
+  }
+
+  <label for="imgUrl">Image URL:</label>
+  <input id="imgUrl" formControlName="imgUrl" />
+  @if (addRecipeForm.get('imgUrl')?.invalid && addRecipeForm.get('imgUrl')?.touched) { 
+    <p class="error">Image URL is required.</p>
+  }
+
+   <label for="isFavorite">Is Favorite:</label>
+   <input id="isFavorite" type="checkbox" formControlName="isFavorite" />
+
+    <label for="ingredients">Ingredients</label>
+    <div formArrayName="ingredients">   
+        @for (ingredientGroep of ingredients.controls; track $index) {
+          <div [formGroupName]="$index">
+            <label for="Name">Name</label>
+            <input formControlName="name" placeholder="Ingredient Name" />
+            <label for="Quantity">Quantity</label>
+            <input formControlName="quantity" placeholder="Quantity" />
+            <label for="Unit">Unit</label>
+            <input formControlName="unit" placeholder="Unit" />
+            <button type="button" (click)="removeIngredient($index)">Remove</button>
+          </div> 
+        } @empty {
+            <p>No ingredients added yet.</p>
+        }
+    </div>
+   
+  <button type="button" (click)="addIngredient()">Add Ingredient</button>
+  <button type="submit" [disabled]="addRecipeForm.invalid">Add Recipe</button>
+</form>

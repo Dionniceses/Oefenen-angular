@@ -11,4 +11,13 @@ export class RecipeService {
     getRecipeById(id: number): RecipeModel | undefined {
         return this.recipes().find(recipe => recipe.id === id);
     }
+
+    addRecipe(newRecipe: RecipeModel): void {
+        this.recipes.update(recipes => [...recipes, newRecipe]);
+    }
+
+    generateNextId(): number {
+        const currentMaxId = Math.max(...this.recipes().map(r => r.id ));
+        return currentMaxId + 1;
+    }
 }

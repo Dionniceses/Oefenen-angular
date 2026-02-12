@@ -1,3 +1,15 @@
-<h1>{{ pageTitle() }}</h1>
+<header>
+    <h1>{{ pageTitle() }}</h1>
+    <nav class="center">
+        <a routerLink="/recipes">Recipes</a>
+        <a routerLink="/add-recipe">Add Recipe</a>
+    </nav>
+</header>
 
-<router-outlet></router-outlet>
+<main>
+    <router-outlet></router-outlet>
+</main>
+
+
+
+
