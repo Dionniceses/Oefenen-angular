@@ -6,7 +6,7 @@ import { RecipeModel, Ingredient } from '../models';
   selector: 'app-recipe-detail',
   imports: [JsonPipe],
   templateUrl: './recipe-detail.html',
-  styleUrls: ['./recipe-detail.scss'],
+  styleUrl: './recipe-detail.scss',
 })
 export class RecipeDetail {
   readonly recipe = input.required<RecipeModel>();
@@ -29,4 +29,11 @@ export class RecipeDetail {
       }
     });
   });
+
+  protected formatIngredient(ingredient: Ingredient): string {
+    return `${ingredient.quantity} ${ingredient.unit} of ${ingredient.name}`;
+  }
+
+  
+  
 }

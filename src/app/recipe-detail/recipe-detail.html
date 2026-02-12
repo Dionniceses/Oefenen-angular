@@ -1,12 +1,32 @@
-<p>{{ recipe().name }}</p>
-<p>{{ recipe().description }}</p>
+<div class="recipe-detail">
 
-<img [src]="recipe().imgUrl" [alt]="recipe().name" /> <br>
+    <div class="gerecht">
+        <h2>{{ recipe().name }}</h2>
+        @if (recipe().isFavorite) {
+            <p>⭐ Favorite</p>
+         } @else {
+            <p>☆ Not a favorite</p>
+        }
+        <p>{{ recipe().description }}</p>
+    </div>
 
-<p>Servings: {{ serving() }}</p>
+        <img [src]="recipe().imgUrl" [alt]="recipe().name" /> 
 
-<p>Adjusted Ingredients:</p>
-<pre>{{ adjustedIngredients() | json }}</pre>
+    <div class="gerecht">
+        <p>Servings: {{ serving() }}</p>
+        <p>Adjusted Ingredients:</p>
+        <ul>
+            @for (ingredient of adjustedIngredients(); track ingredient.name) {
+                <li>{{ ingredient.quantity }} {{ ingredient.unit }} of {{ ingredient.name }}</li> 
+                } @empty {
+                <li>No ingredients found.</li>
+            }
+        </ul>
+    </div>
 
-<button (click)="decrement()">-</button>
-<button (click)="increment()">+</button>
+    <button (click)="decrement()">-</button>
+    <button (click)="increment()">+</button>
+   
+</div>
+
+ 

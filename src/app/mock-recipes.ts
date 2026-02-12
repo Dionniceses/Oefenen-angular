@@ -6,6 +6,7 @@ export const MOCK_RECIPES: RecipeModel[] = [
         name: 'Spaghetti Carbonara',
         description: 'A classic Italian pasta dish made with eggs, cheese, pancetta, and pepper.',
         imgUrl: 'spaghetti-carbonara.jpg',
+        isFavorite: true,
         ingredients: [
             { name: 'Spaghetti', quantity: 200, unit: 'grams' },
             { name: 'Pancetta', quantity: 100, unit: 'grams' },
@@ -19,6 +20,7 @@ export const MOCK_RECIPES: RecipeModel[] = [
         name: 'Chicken Curry',      
         description: 'A flavorful and spicy chicken curry made with a blend of spices, tomatoes, and coconut milk.',
         imgUrl: '46822-Indian-Chicken-Curry-PICS-Beauty-4x3-9535b806e7dc4f1da14f8ddb7a6367a4.jpg',
+        isFavorite: false,
         ingredients: [
             { name: 'Chicken', quantity: 500, unit: 'grams' },
             { name: 'Curry Powder', quantity: 2, unit: 'tablespoons' },
