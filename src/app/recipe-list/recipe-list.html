@@ -9,7 +9,7 @@
 
 <div class="center">
  @for (rec of filteredRecipes(); track rec.id) {
-             <a [routerLink]="['/recipes', rec.id]">{{ rec.name }}</a>
+             <a mat-raised-button color="primary" [routerLink]="['/recipes', rec.id]">{{ rec.name }}</a>
              <br>
           }
 </div>

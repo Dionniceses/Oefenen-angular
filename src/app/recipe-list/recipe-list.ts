@@ -7,10 +7,11 @@ import { FormsModule } from '@angular/forms';
 import { RecipeService } from '../recipe-service';
 import { inject } from '@angular/core'; 
 import { RouterLink } from '@angular/router';
+import { MatButtonModule } from '@angular/material/button';
 
 @Component({
   selector: 'app-recipe-list',
-  imports: [JsonPipe, RecipeDetail, FormsModule, RouterLink],
+  imports: [JsonPipe, RecipeDetail, FormsModule, RouterLink, MatButtonModule],
   templateUrl: './recipe-list.html',
   styleUrls: ['./recipe-list.scss'],
 })

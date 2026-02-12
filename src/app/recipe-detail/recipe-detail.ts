@@ -3,11 +3,12 @@ import { JsonPipe } from '@angular/common';
 import { RecipeModel, Ingredient } from '../models';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { RecipeService } from '../recipe-service';
+import { MatButtonModule } from '@angular/material/button';
 
 @Component({
   selector: 'app-recipe-detail',
   standalone: true,
-  imports: [JsonPipe, RouterLink ],
+  imports: [JsonPipe, RouterLink, MatButtonModule],
   templateUrl: './recipe-detail.html',
   styleUrl: './recipe-detail.scss',
 })
