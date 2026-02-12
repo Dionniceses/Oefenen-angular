@@ -1,8 +1,9 @@
 .center {
-    text-align: center;
+    display: flex;
+    justify-content: center;
 }
 
-button {
+a {
     background-color: #4CAF50; /* Green */
     border: none;
     color: white;

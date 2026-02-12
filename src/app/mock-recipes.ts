@@ -27,5 +27,18 @@ export const MOCK_RECIPES: RecipeModel[] = [
             { name: 'Coconut Milk', quantity: 400, unit: 'ml' },
             { name: 'Onion', quantity: 1, unit: 'piece' }
         ]
+    },
+    {
+        id: 3,
+        name: 'Vegetable Stir Fry',      
+        description: 'A quick and healthy vegetable stir fry made with a variety of fresh vegetables and a savory sauce.',
+        imgUrl: 'vegetable-stir-fry.jpg',
+        isFavorite: true,
+        ingredients: [
+            { name: 'Broccoli', quantity: 150, unit: 'grams' },
+            { name: 'Bell Pepper', quantity: 1, unit: 'piece' },
+            { name: 'Carrot', quantity: 1, unit: 'piece' },
+            { name: 'Soy Sauce', quantity: 2, unit: 'tablespoons' }
+        ]
     }
 ];

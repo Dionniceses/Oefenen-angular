@@ -1,15 +1,38 @@
-import { Component, input, signal, computed } from '@angular/core';
+import { Component, input, signal, computed, inject } from '@angular/core';
 import { JsonPipe } from '@angular/common';
 import { RecipeModel, Ingredient } from '../models';
+import { ActivatedRoute, RouterLink } from '@angular/router';
+import { RecipeService } from '../recipe-service';
 
 @Component({
   selector: 'app-recipe-detail',
-  imports: [JsonPipe],
+  standalone: true,
+  imports: [JsonPipe, RouterLink, ],
   templateUrl: './recipe-detail.html',
   styleUrl: './recipe-detail.scss',
 })
 export class RecipeDetail {
-  readonly recipe = input.required<RecipeModel>();
+  protected readonly route = inject(ActivatedRoute);
+  protected readonly recipeService = inject(RecipeService); 
+
+  protected readonly recipeId = signal<number | undefined>(undefined);
+  protected readonly recipe = signal<RecipeModel | undefined>(undefined);
+
+  constructor() {
+    this.route.paramMap.subscribe(params => {
+      const idParam = params.get('id');
+      const id = idParam ? Number(idParam) : undefined;
+
+      if (id !== undefined && !isNaN(id)) {
+        this.recipeId.set(id);
+        const foundRecipe = this.recipeService.getRecipeById(id);
+        this.recipe.set(foundRecipe);
+      } else {
+        this.recipeId.set(undefined); 
+        this.recipe.set(undefined); 
+      }
+    });
+  }
 
   protected readonly serving = signal<number>(1);
 
@@ -22,7 +45,11 @@ export class RecipeDetail {
   }
   
   protected readonly adjustedIngredients = computed(() => { 
-    return this.recipe().ingredients.map(ingredient => {
+    const currentRecipe = this.recipe();
+    if (!currentRecipe) {
+      return [];
+    }
+    return currentRecipe.ingredients.map(ingredient => {  
       return {
         ...ingredient,
         quantity: ingredient.quantity * this.serving()
@@ -33,7 +60,5 @@ export class RecipeDetail {
   protected formatIngredient(ingredient: Ingredient): string {
     return `${ingredient.quantity} ${ingredient.unit} of ${ingredient.name}`;
   }
-
-  
   
 }

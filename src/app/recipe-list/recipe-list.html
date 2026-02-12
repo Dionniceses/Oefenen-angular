@@ -1,7 +1,16 @@
+<div class="center">
+    <input type="text"
+    [ngModel]="searchText()"
+    (ngModelChange)="searchText.set($event)"
+    placeholder="Search for a recipe...">
+    <p>Je zoekt naar: {{ searchText() }}</p>
+</div>
 
-<app-recipe-detail [recipe]="recipe()"></app-recipe-detail>
 
 <div class="center">
-<button (click)="firstButtonClick()">Click me for spagetti carbonara</button>
-<button (click)="secondButtonClick()">Click me for  chiken curry</button>
+ @for (rec of filteredRecipes(); track rec.id) {
+             <a [routerLink]="['/recipes', rec.id]">{{ rec.name }}</a>
+             <br>
+          }
 </div>
+

@@ -1,16 +1,17 @@
+@if (recipe(); as recipe) {
 <div class="recipe-detail">
 
     <div class="gerecht">
-        <h2>{{ recipe().name }}</h2>
-        @if (recipe().isFavorite) {
+        <h2>{{ recipe.name }}</h2>
+        @if (recipe.isFavorite) {
             <p>⭐ Favorite</p>
          } @else {
             <p>☆ Not a favorite</p>
         }
-        <p>{{ recipe().description }}</p>
+        <p>{{ recipe.description }}</p>
     </div>
 
-        <img [src]="recipe().imgUrl" [alt]="recipe().name" /> 
+        <img [src]="recipe.imgUrl" [alt]="recipe.name" /> 
 
     <div class="gerecht">
         <p>Servings: {{ serving() }}</p>
@@ -28,5 +29,8 @@
     <button (click)="increment()">+</button>
    
 </div>
+} @else {
+    <p>Recipe not found.</p>
+}
 
  
